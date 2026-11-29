@@ -30,6 +30,35 @@ public class MediaTagInjector
         );
     }
 
+    // Used when MusicBrainz has no match, so that files still get an artist and title
+    private void InjectFallbackMetadata(MediaFile mediaFile, IVideo video)
+    {
+        // Auto-generated music channels are named "<Artist> - Topic"
+        var artist = video.Author.ChannelTitle.Trim();
+        if (artist.EndsWith(" - Topic", StringComparison.OrdinalIgnoreCase))
+            artist = artist[..^" - Topic".Length].TrimEnd();
+
+        var title = video.Title.Trim();
+        var artistPrefix = $"{artist} - ";
+        if (
+            artist.Length > 0
+            && title.StartsWith(artistPrefix, StringComparison.OrdinalIgnoreCase)
+            && title.Length > artistPrefix.Length
+        )
+        {
+            title = title[artistPrefix.Length..].TrimStart();
+        }
+
+        if (artist.Length > 0)
+            mediaFile.SetArtist(artist);
+
+        if (title.Length > 0)
+            mediaFile.SetTitle(title);
+
+        if ((video as Video)?.UploadDate is { Year: > 1 } uploadDate)
+            mediaFile.SetYear((uint)uploadDate.Year);
+    }
+
     private async Task InjectMusicMetadataAsync(
         MediaFile mediaFile,
         IVideo video,
@@ -49,7 +78,10 @@ public class MediaTagInjector
         );
 
         if (recording is null)
+        {
+            InjectFallbackMetadata(mediaFile, video);
             return;
+        }
 
         mediaFile.SetArtist(recording.Artist);
         mediaFile.SetTitle(recording.Title);
