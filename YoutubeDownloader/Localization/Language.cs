@@ -10,4 +10,6 @@ public enum Language
     Spanish,
     ChineseSimplified,
     Hungarian,
+    Korean,
+    Japanese,
 }

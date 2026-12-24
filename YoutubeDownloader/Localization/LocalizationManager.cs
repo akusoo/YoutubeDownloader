@@ -46,6 +46,8 @@ public partial class LocalizationManager : ObservableObject, IDisposable
                     "fra" => FrenchLocalization,
                     "spa" => SpanishLocalization,
                     "hun" => HungarianLocalization,
+                    "kor" => KoreanLocalization,
+                    "jpn" => JapaneseLocalization,
                     "zho"
                         when CultureInfo
                             .CurrentUICulture.GetSelfAndParents()
@@ -60,6 +62,8 @@ public partial class LocalizationManager : ObservableObject, IDisposable
             Language.Spanish => SpanishLocalization,
             Language.ChineseSimplified => ChineseSimplifiedLocalization,
             Language.Hungarian => HungarianLocalization,
+            Language.Korean => KoreanLocalization,
+            Language.Japanese => JapaneseLocalization,
             _ => EnglishLocalization,
         };
 
@@ -144,6 +148,11 @@ public partial class LocalizationManager
     public string AuthenticatedText => Get();
     public string LogOutButton => Get();
     public string AuthenticationPlaceholderText => Get();
+
+    // ---- Download Multiple Setup ----
+
+    public string SelectAllMenuItem => Get();
+    public string DeselectAllMenuItem => Get();
 
     // ---- Download Single Setup ----
 
