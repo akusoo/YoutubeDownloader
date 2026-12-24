@@ -63,7 +63,7 @@ jobs:
           - linux-x64
           - osx-arm64
 
-    runs-on: ${{ startsWith(matrix.rid, 'win-') && 'windows-latest' || startsWith(matrix.rid, 'osx-') && 'macos-latest' || 'ubuntu-latest' }}
+    runs-on: ${{ startsWith(matrix.rid, 'win-') && 'windows-latest' || 'ubuntu-latest' }}
     timeout-minutes: 10
 
     permissions:
