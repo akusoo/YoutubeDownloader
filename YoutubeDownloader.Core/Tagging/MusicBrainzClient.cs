@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using JsonExtensions.Http;
-using JsonExtensions.Reading;
 using PowerKit;
+using PowerKit.Json.Extensions;
 using YoutubeDownloader.Core.Utils;
 
 namespace YoutubeDownloader.Core.Tagging;
@@ -31,8 +30,8 @@ internal class MusicBrainzClient
         await ThrottleLock.WaitAsync(cancellationToken);
         var json = await Http.Client.GetJsonAsync(url, cancellationToken);
 
-        var recordingsJson =
-            json.GetPropertyOrNull("recordings")?.EnumerateArrayOrNull() ?? default;
+        var recordingsJson = json.GetPropertyOrNull("recordings")?.EnumerateArrayOrNull()
+            ?? default;
 
         foreach (var recordingJson in recordingsJson)
         {
