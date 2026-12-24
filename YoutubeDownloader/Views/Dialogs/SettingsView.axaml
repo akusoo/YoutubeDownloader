@@ -110,8 +110,12 @@
                     <DockPanel
                         Margin="16,8"
                         LastChildFill="False"
-                        ToolTip.Tip="{Binding LocalizationManager.DefaultDownloadDirTooltip}">
-                        <TextBlock DockPanel.Dock="Left" Text="{Binding LocalizationManager.DefaultDownloadDirLabel}" />
+                        ToolTip.Tip="{Binding LocalizationManager.DefaultDownloadDirTooltip}"
+                    >
+                        <TextBlock
+                            DockPanel.Dock="Left"
+                            Text="{Binding LocalizationManager.DefaultDownloadDirLabel}"
+                        />
                         <TextBox
                             Width="150"
                             Height="20"
@@ -119,7 +123,8 @@
                             FontSize="13"
                             PlaceholderText="{Binding LocalizationManager.DefaultDownloadDirPlaceholderText}"
                             Text="{Binding DefaultDownloadDirPath}"
-                            Theme="{DynamicResource CompactTextBox}">
+                            Theme="{DynamicResource CompactTextBox}"
+                        >
                             <TextBox.InnerRightContent>
                                 <StackPanel Orientation="Horizontal">
                                     <Button
@@ -127,21 +132,25 @@
                                         Command="{Binding ResetDefaultDownloadDirPathCommand}"
                                         IsEnabled="{Binding DefaultDownloadDirPath, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                         Theme="{DynamicResource MaterialFlatButton}"
-                                        ToolTip.Tip="{Binding LocalizationManager.DefaultDownloadDirResetTooltip}">
+                                        ToolTip.Tip="{Binding LocalizationManager.DefaultDownloadDirResetTooltip}"
+                                    >
                                         <materialIcons:MaterialIcon
                                             Width="14"
                                             Height="14"
-                                            Kind="Close" />
+                                            Kind="Close"
+                                        />
                                     </Button>
                                     <Button
                                         Padding="4"
                                         Command="{Binding BrowseDefaultDownloadDirPathCommand}"
                                         Theme="{DynamicResource MaterialFlatButton}"
-                                        ToolTip.Tip="{Binding LocalizationManager.DefaultDownloadDirBrowseTooltip}">
+                                        ToolTip.Tip="{Binding LocalizationManager.DefaultDownloadDirBrowseTooltip}"
+                                    >
                                         <materialIcons:MaterialIcon
                                             Width="14"
                                             Height="14"
-                                            Kind="FolderOpen" />
+                                            Kind="FolderOpen"
+                                        />
                                     </Button>
                                 </StackPanel>
                             </TextBox.InnerRightContent>
