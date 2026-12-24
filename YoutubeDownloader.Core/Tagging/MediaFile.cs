@@ -17,6 +17,12 @@ internal partial class MediaFile(TagFile file) : IDisposable
 
     public void SetAlbum(string album) => file.Tag.Album = album;
 
+    public void SetTrack(uint number, uint count)
+    {
+        file.Tag.Track = number;
+        file.Tag.TrackCount = count;
+    }
+
     public void SetYear(uint year) => file.Tag.Year = year;
 
     public void SetDescription(string description) => file.Tag.Description = description;

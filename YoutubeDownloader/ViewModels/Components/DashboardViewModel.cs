@@ -190,7 +190,7 @@ public partial class DashboardViewModel : ViewModelBase
                     await tagInjector.InjectTagsAsync(
                         download.FilePath!,
                         download.Video!,
-                        download.CancellationToken
+                        cancellationToken: download.CancellationToken
                     );
                 }
                 catch
