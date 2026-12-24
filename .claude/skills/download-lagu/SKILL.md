@@ -14,11 +14,12 @@ Jalankan sekali di awal:
 ```bash
 YTD=/Applications/YoutubeDownloader.app/Contents/MacOS/YoutubeDownloader
 [ -x "$YTD" ] || echo "APLIKASI TIDAK DITEMUKAN"
-grep -q SearchPlaylistsAsync "$(dirname "$YTD")/YoutubeDownloader.Core.dll" && echo "CLI SIAP" || echo "VERSI TANPA CLI"
+defaults read /Applications/YoutubeDownloader.app/Contents/Info CFBundleShortVersionString
+LC_ALL=C grep -aq SearchPlaylistsAsync "$(dirname "$YTD")/YoutubeDownloader.Core.dll" && echo "CLI SIAP" || echo "VERSI TANPA CLI"
 ```
 
 - `APLIKASI TIDAK DITEMUKAN`: cari di `~/Applications` dan `~/Downloads`. Kalau tetap tidak ada, minta user memasang rilis terbaru dari https://github.com/akusoo/YoutubeDownloader/releases.
-- `VERSI TANPA CLI`: berhenti dan minta user memasang rilis 1.0.1 atau lebih baru. Versi lama mengabaikan perintah dan malah membuka jendela aplikasi, jadi jangan dijalankan.
+- `VERSI TANPA CLI`: berhenti, sebutkan nomor versi yang terpasang, dan minta user memasang rilis 1.0.2 atau lebih baru. Versi lama mengabaikan perintah dan malah membuka jendela aplikasi, jadi jangan dijalankan. Jangan pakai 1.0.1: jendela aplikasinya crash.
 - macOS memblokir aplikasinya: minta izin user, lalu jalankan `xattr -cr /Applications/YoutubeDownloader.app`.
 
 Variabel tidak terbawa antar perintah Bash, jadi tulis ulang baris `YTD=...` di setiap perintah.
