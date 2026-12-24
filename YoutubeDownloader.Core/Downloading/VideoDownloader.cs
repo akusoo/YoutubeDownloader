@@ -17,6 +17,11 @@ public class VideoDownloader(IReadOnlyList<Cookie>? initialCookies = null) : IDi
 {
     private readonly YoutubeClient _youtube = new(Http.Client, initialCookies ?? []);
 
+    public async Task<Video> GetVideoAsync(
+        VideoId videoId,
+        CancellationToken cancellationToken = default
+    ) => await _youtube.Videos.GetAsync(videoId, cancellationToken);
+
     public async Task<IReadOnlyList<VideoDownloadOption>> GetDownloadOptionsAsync(
         VideoId videoId,
         bool includeLanguageSpecificAudioStreams = true,

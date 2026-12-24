@@ -9,6 +9,7 @@ using YoutubeExplode;
 using YoutubeExplode.Channels;
 using YoutubeExplode.Common;
 using YoutubeExplode.Playlists;
+using YoutubeExplode.Search;
 using YoutubeExplode.Videos;
 
 namespace YoutubeDownloader.Core.Resolving;
@@ -106,6 +107,11 @@ public class QueryResolver(IReadOnlyList<Cookie>? initialCookies = null) : IDisp
 
         return new QueryResult(QueryResultKind.Search, $"Search: {query}", videos);
     }
+
+    public async Task<IReadOnlyList<PlaylistSearchResult>> SearchPlaylistsAsync(
+        string query,
+        CancellationToken cancellationToken = default
+    ) => await _youtube.Search.GetPlaylistsAsync(query, cancellationToken).CollectAsync(20);
 
     public async Task<QueryResult> ResolveAsync(
         string query,

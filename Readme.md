@@ -52,6 +52,23 @@ You can copy-paste the URL of any video, playlist, or channel and download it di
 - Automatically inject media tags
 - Log in with a YouTube account to access private content
 
+## Command line
+
+The app can also be used from a terminal, with the same settings as the user interface. On macOS:
+
+```bash
+YTD=/Applications/YoutubeDownloader.app/Contents/MacOS/YoutubeDownloader
+
+# Download several albums at once
+"$YTD" download --album "first album" "second album"
+
+# Find the right album first, then download it by its link
+"$YTD" search --album "album name"
+"$YTD" download "https://www.youtube.com/playlist?list=..."
+```
+
+Run it with `--help` to see all options.
+
 ## Screenshots
 
 | Active downloads | Queuing a single video | Queuing multiple videos |

@@ -116,6 +116,7 @@ public class MediaTagInjector
     public async Task InjectTagsAsync(
         string filePath,
         IVideo video,
+        AlbumTrack? albumTrack = null,
         CancellationToken cancellationToken = default
     )
     {
@@ -124,6 +125,13 @@ public class MediaTagInjector
         InjectMiscMetadata(mediaFile, video);
         await InjectMusicMetadataAsync(mediaFile, video, cancellationToken);
         await InjectThumbnailAsync(mediaFile, video, cancellationToken);
+
+        // The album is known for certain here, so it takes precedence over the MusicBrainz match
+        if (albumTrack is not null)
+        {
+            mediaFile.SetAlbum(albumTrack.Album);
+            mediaFile.SetTrack((uint)albumTrack.Number, (uint)albumTrack.Count);
+        }
 
         mediaFile.Save();
     }

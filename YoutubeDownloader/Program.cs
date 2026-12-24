@@ -27,6 +27,10 @@ public static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        // Run without the user interface if a command was provided
+        if (CommandLine.TryParse(args) is { } commandLine)
+            return commandLine.RunAsync().GetAwaiter().GetResult();
+
         // Build and run the app
         var builder = BuildAvaloniaApp();
 
